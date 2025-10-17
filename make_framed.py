@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 import sys
 from pathlib import Path
 from PIL import Image, ImageFilter
@@ -69,9 +70,11 @@ if __name__ == "__main__":
 
     for img_path in images:
         output_path = output_dir / f"framed_{img_path.stem}.png"
+        if os.path.exists(output_path):
+            continue
         try:
             create_mockup(img_path, output_path)
-        except:
-            print("Skipping", img_path)
+        except Exception as e:
+            print(f"Failed. Skipping {output_path}, {e}")
 
     print("✅ All images processed.")
